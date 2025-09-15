@@ -1,0 +1,201 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile plugin",
+      "type": "shell",
+      "presentation": {
+        "panel": "new",
+        // "echo": true,
+        // "reveal": "always",
+        // "focus": false,
+        // "panel": "shared",
+        // "showReuseMessage": false,
+        "close": true,
+        // "revealProblems": "never"
+      },
+      "windows": {
+        "command": "E:\\projects\\sourcepawn\\obj\\spcomp\\windows-x86_64\\spcomp.exe"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/spcomp" // Adjust to your Linux spcomp path
+      },
+      "osx": {
+        "command": "${workspaceFolder}/spcomp" // Adjust to your macOS spcomp path
+      },
+      "args": [
+        "${file}",
+        "-E",
+        "-O2",
+        "-v2",
+        "-i${workspaceFolder}/scripting/include",
+        "-o${workspaceFolder}/${fileBasenameNoExtension}.smx",
+        "-i${workspaceFolder}",
+        "-iE:\\tf2\\downloads", // Use forward slashes or env vars for cross-platform
+        "-iE:\\tf2\\server\\tf\\addons\\sourcemod\\scripting\\include"
+      ],
+      "problemMatcher": {
+        "owner": "sp",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(.*)\\((.+)\\)\\s:\\s(((warning|error|fatal error)\\s\\d+):\\s.*)$",
+          "file": 1,
+          "line": 2,
+          "severity": 5,
+          "message": 3
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "label": "Copy SMX to Server",
+      "type": "shell",
+      "windows": {
+        "command": "copy",
+        "args": [
+          "${workspaceFolder}\\${fileBasenameNoExtension}.smx",
+          "E:\\tf2\\server\\tf\\addons\\sourcemod\\plugins\\"
+        ]
+      },
+      "linux": {
+        "command": "cp",
+        "args": [
+          "${workspaceFolder}/${fileBasenameNoExtension}.smx",
+          "/path/to/tf2/server/tf/addons/sourcemod/plugins/" // Adjust path
+        ]
+      },
+      "osx": {
+        "command": "cp",
+        "args": [
+          "${workspaceFolder}/${fileBasenameNoExtension}.smx",
+          "/path/to/tf2/server/tf/addons/sourcemod/plugins/" // Adjust path
+        ]
+      },
+      "problemMatcher": {
+        "owner": "copy",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(0 file\\(s\\) copied\\.|copy:.*(error|failed|cannot).*)",
+          "severity": 4,
+          "message": 0
+        }
+      },
+      "detail": "Copies the compiled .smx file to the TF2 server plugins folder.",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "Copy NUT to Server",
+      "type": "shell",
+      "windows": {
+        "command": "copy",
+        "args": [
+          "${workspaceFolder}\\${fileBasenameNoExtension}.nut",
+          "E:\\tf2\\server\\tf\\scripts\\vscripts\\"
+        ]
+      },
+      "linux": {
+        "command": "cp",
+        "args": [
+          "${workspaceFolder}/${fileBasenameNoExtension}.nut",
+          "/path/to/tf2/server/tf/addons/sourcemod/plugins/" // Adjust path
+        ]
+      },
+      "osx": {
+        "command": "cp",
+        "args": [
+          "${workspaceFolder}/${fileBasenameNoExtension}.nut",
+          "/path/to/tf2/server/tf/addons/sourcemod/plugins/" // Adjust path
+        ]
+      },
+      "problemMatcher": {
+        "owner": "copy",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(0 file\\(s\\) copied\\.|copy:.*(error|failed|cannot).*)",
+          "severity": 4,
+          "message": 0
+        }
+      },
+      "detail": "Copies the .nut file to the TF2 server vscripts folder.",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "Reload Plugin via RCON",
+      "type": "shell",
+      "windows": {
+        "command": "${workspaceFolder}\\reload_plugin.cmd",
+        "args": ["${fileBasenameNoExtension}"]
+      },
+      "linux": {
+        "command": "/path/to/reload_plugin.sh", // Adjust to your Linux script
+        "args": ["${fileBasenameNoExtension}"]
+      },
+      "osx": {
+        "command": "/path/to/reload_plugin.sh", // Adjust to your macOS script
+        "args": ["${fileBasenameNoExtension}"]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": {
+        "owner": "rcon",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(ERROR|error|failed|cannot).*",
+          "severity": 4,
+          "message": 0
+        }
+      },
+      "detail": "Reloads the plugin on the TF2 server using RCON.",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    },
+    {
+      "label": "Compile, Copy, and Reload Plugin",
+      "type": "shell",
+      "dependsOn": [
+        "Compile plugin",
+        "Copy SMX to Server",
+        "Reload Plugin via RCON"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Compiles the plugin, copies the .smx file to the server, and reloads it via RCON if all steps succeed.",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
+    }
+  ]
+}
