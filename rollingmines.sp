@@ -1,10 +1,9 @@
 #pragma semicolon 1
-#include <sdktools>
 #include <sdkhooks>
-#include <sourcemod>
 #include <tf2_stocks>
-#include <tf2items>
 #include <rollingmines>
+
+#define PLUGIN_VERSION      "0.0.2"
 
 new TargetAcquisitionMode:_tm = AlwaysNearest;
 

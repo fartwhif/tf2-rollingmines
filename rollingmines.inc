@@ -1,4 +1,4 @@
-#define PLUGIN_VERSION      "0.0.1"
+
 #define DATABASE_NAME       "tf2_rollingmines_config"
 #define TABLE_NAME_SETTINGS "rollingmines_settings"
 #define TABLE_NAME_SPAWNPTS "rollingmines_spawnpts"
