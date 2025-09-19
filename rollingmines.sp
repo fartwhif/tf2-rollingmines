@@ -1,7 +1,6 @@
 #pragma semicolon 1
 #include <sdkhooks>
 #include <tf2_stocks>
-#include <rollingmines>
 
 #define PLUGIN_VERSION      "0.0.4"
 
