@@ -57,7 +57,7 @@
         "command": "copy",
         "args": [
           "${workspaceFolder}\\${fileBasenameNoExtension}.smx",
-          "E:\\tf2\\server\\tf\\addons\\sourcemod\\plugins\\"
+          "T:\\server\\tf\\addons\\sourcemod\\plugins\\"
         ]
       },
       "linux": {

@@ -3,7 +3,7 @@
 #include <tf2_stocks>
 #include <rollingmines>
 
-#define PLUGIN_VERSION      "0.0.2"
+#define PLUGIN_VERSION      "0.0.3"
 
 new TargetAcquisitionMode:_tm = AlwaysNearest;
 
@@ -28,6 +28,7 @@ float                 tgtDist      = 0.0;
 float                 roll_ticks   = 0.0;
 float                 died_at      = 0.0;
 bool                  soundPlaying = false;
+float                 zapSndPlayedAt=0.0;
 
 int                   spicyTargets[MAXPLAYERS + 1];            // Array to store client indices
 float                 spicyTargetDistances[MAXPLAYERS + 1];    // Array to store distances
@@ -120,6 +121,8 @@ public OnMapStart()
     PrecacheSound(SOUND_TAUNT1);
     PrecacheSound(SOUND_TAUNT2);
     PrecacheSound(SOUND_TOSSED1);
+    PrecacheSound(SOUND_ZAP);
+    
 
     CreateTimer(TICKRATE_TARGETING, Timer_CheckForSpicyTargets, 0, TIMER_REPEAT | TIMER_FLAG_NO_MAPCHANGE);
     CreateTimer(ZAPRATE_MIN, Timer_Zapper, 0, TIMER_FLAG_NO_MAPCHANGE);
@@ -264,6 +267,9 @@ public ManageSpikes(int iRlr)
 
 StatusLoopSound(Status status)
 {
+    if (GetTickedTime() - zapSndPlayedAt < 1.0){
+        return;
+    }
     if (soundPlaying)
     {
         return;
@@ -755,11 +761,12 @@ public Action Timer_Zapper(int _any)
             {
                 if (spicyTargetDistances[i] < g_iSpikeDeploymentDistance)
                 {
+                    zapSndPlayedAt = GetTickedTime();
+                    EmitSoundToAll(SOUND_ZAP, iRlr, SNDCHAN_VOICE, SNDLEVEL_SCREAMING);
                     DoDamage(iRlr, spicyTargets[i], GetDmg(spicyTargetDistances[i], g_shokDmg, float(g_iSpikeDeploymentDistance) * 2));
                     ShockTarget(iRlr, spicyTargets[i]);
                 }
             }
-            
         }
     }
     float zr = GetRandomFloat(ZAPRATE_MIN, ZAPRATE_MAX);

@@ -79,3 +79,4 @@ enum TargetAcquisitionMode
 #define SOUND_TAUNT1                    "npc/roller/mine/rmine_taunt1.wav"
 #define SOUND_TAUNT2                    "npc/roller/mine/rmine_taunt2.wav"
 #define SOUND_TOSSED1                   "npc/roller/mine/rmine_tossed1.wav"
+#define SOUND_ZAP                       "npc/assassin/ball_zap1.wav"
